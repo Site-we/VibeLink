@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeLink | Seamless Real-Time Chat</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome CDN for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            900: '#312e81',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Subtle entrance animation */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Staggered animation delays */
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center shadow-lg shadow-brand-500/30 text-white">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-slate-900 tracking-tight">VibeLink</span>
+                </div>
+                <div>
+                    <a href="#download" class="text-brand-600 font-semibold hover:text-brand-900 transition-colors px-4 py-2">
+                        Get the App
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="flex-grow">
+        <section class="relative bg-white overflow-hidden pt-16 pb-24 lg:pt-32 lg:pb-32">
+            <!-- Decorative Background Blob -->
+            <div class="absolute top-0 -left-10 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand-50 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 transform translate-x-1/3 translate-y-1/3 w-[600px] h-[600px] bg-blue-50 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="inline-block px-4 py-1.5 rounded-full bg-brand-100 text-brand-600 font-semibold text-sm mb-6 fade-in-up">
+                    <i class="fa-solid fa-database mr-2"></i> Powered by Firebase Real-Time DB
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 tracking-tight mb-6 fade-in-up delay-100">
+                    Connect Instantly.<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-blue-500">Vibe Endlessly.</span>
+                </h1>
+                
+                <p class="max-w-2xl mx-auto text-xl text-slate-600 mb-10 fade-in-up delay-200">
+                    Experience lightning-fast messaging with VibeLink. Designed for modern conversations with real-time syncing so you never miss a beat.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4 fade-in-up delay-300" id="download">
+                    <!-- The href points directly to your VibeLink.apk file -->
+                    <a href="VibeLink.apk" download class="inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-brand-600 rounded-2xl hover:bg-brand-500 hover:shadow-xl hover:shadow-brand-500/30 transform hover:-translate-y-1 transition-all duration-200">
+                        <i class="fa-brands fa-android text-2xl mr-3"></i>
+                        Download APK
+                    </a>
+                    <a href="#features" class="inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-slate-700 bg-white border-2 border-slate-200 rounded-2xl hover:border-brand-600 hover:text-brand-600 transition-all duration-200">
+                        Explore Features
+                    </a>
+                </div>
+                
+                <p class="mt-4 text-sm text-slate-500 fade-in-up delay-300">
+                    Version 1.0 • Requires Android 8.0+ 
+                </p>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-slate-900">Why Choose VibeLink?</h2>
+                    <p class="mt-4 text-lg text-slate-600">Built entirely on modern tech for an uninterrupted chat experience.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 mb-6">
+                            <i class="fa-solid fa-bolt-lightning text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">True Real-Time</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Powered by Firebase Realtime Database. Your messages, typing indicators, and online statuses sync instantly across all devices.
+                        </p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-brand-100 rounded-2xl flex items-center justify-center text-brand-600 mb-6">
+                            <i class="fa-solid fa-mobile-screen-button text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Fluid UI</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            A clean, distraction-free interface designed natively for Android. Smooth animations and intuitive gesture controls.
+                        </p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-600 mb-6">
+                            <i class="fa-solid fa-shield-halved text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Secure & Private</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Leveraging Firebase authentication protocols to keep your chats secure. Connect only with the people you trust.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Installation Instructions -->
+        <section class="py-20 bg-white">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-slate-900 rounded-3xl p-8 md:p-12 text-white shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-brand-500 rounded-full blur-3xl opacity-20 transform translate-x-1/2 -translate-y-1/2"></div>
+                    
+                    <h2 class="text-3xl font-bold mb-8 relative z-10">How to install the APK</h2>
+                    <ul class="space-y-6 relative z-10">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center font-bold mr-4">1</div>
+                            <div>
+                                <h4 class="text-xl font-semibold mb-1">Download the File</h4>
+                                <p class="text-slate-300">Tap the download button above to save <code class="bg-slate-800 px-2 py-1 rounded text-sm">VibeLink.apk</code> to your device.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center font-bold mr-4">2</div>
+                            <div>
+                                <h4 class="text-xl font-semibold mb-1">Allow Unknown Sources</h4>
+                                <p class="text-slate-300">Go to your phone's Settings > Security (or Biometrics and Security) and enable "Install Unknown Apps" for your browser.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center font-bold mr-4">3</div>
+                            <div>
+                                <h4 class="text-xl font-semibold mb-1">Install and Connect</h4>
+                                <p class="text-slate-300">Open the downloaded file, tap "Install", and start vibing with your friends in real-time!</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-50 border-t border-slate-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center text-white text-sm">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <span class="text-xl font-bold text-slate-900 tracking-tight">VibeLink</span>
+            </div>
+            
+            <p class="text-slate-500 text-sm">
+                &copy; 2026 VibeLink App. Built with Firebase.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
